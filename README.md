@@ -75,7 +75,7 @@ On my unit the best range was about -9 to -12 and I settled on **-11**. That val
 
 ## Known issues and things I have not worked out
 
-* The boot console is sideways, because the panel is natively portrait (720x1280) and there is no fbcon rotation set. Adding `fbcon=rotate:1` to the kernel args is the obvious thing to try, but I have not tested it yet.
+* Boot console orientation: on the built-in panel the console is upright when HDMI is not forced as the primary display. While `video=HDMI-A-1:...` was set, the panel console was sideways instead (the panel is natively portrait, 720x1280). With an HDMI monitor attached, I see the console sideways on HDMI until the desktop starts. I have not tested why, and I have not tried `fbcon=rotate`.
 * The backlight has occasionally dropped to 1 of 9 on its own. Cause unknown. Set it with `echo 5 | sudo tee /sys/class/backlight/backlight@0/brightness`.
 * Desktop layout: if you force HDMI with `video=HDMI-A-1:...` in `armbianEnv.txt`, HDMI becomes the primary display and the panel becomes a second screen. Remove that argument for a normal handheld setup, and set rotation with `xrandr --output DSI-1 --auto --rotate right --primary` (an XFCE autostart entry makes it stick).
 
