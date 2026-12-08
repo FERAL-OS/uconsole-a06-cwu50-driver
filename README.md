@@ -79,6 +79,16 @@ On my unit the best range was about -9 to -12 and I settled on **-11**. That val
 * The backlight has occasionally dropped to 1 of 9 on its own. Cause unknown. Set it with `echo 5 | sudo tee /sys/class/backlight/backlight@0/brightness`.
 * Desktop layout: if you force HDMI with `video=HDMI-A-1:...` in `armbianEnv.txt`, HDMI becomes the primary display and the panel becomes a second screen. Remove that argument for a normal handheld setup, and set rotation with `xrandr --output DSI-1 --auto --rotate right --primary` (an XFCE autostart entry makes it stick).
 
+## Kernel 6.6 (patch)
+
+`patches/linux-6.6/0001-drm-panel-add-cwu50.patch` adds this driver to a mainline 6.6 kernel tree (written against 6.6.163). It adds the source file plus the `DRM_PANEL_CWU50` Kconfig and Makefile entries. Apply it from the top of the kernel tree with `patch -p1`.
+
+The patch is only the panel driver. You also need an OCP8178 backlight driver and a device tree for the uConsole A06. The set used by [feral OS](https://github.com/FERAL-OS/FERAL-OS) is in `board/uconsole-a06/patches/linux/` (currently on the `uconsole-a06-bringup` branch).
+
+Status: shows a picture on my unit, with the driver built into the feral OS kernel. VCOM banding has not been checked on 6.6.
+
+The default `vcom_delta` here is 0, as above. feral OS ships -11, which is tuned to my panel. If the driver is built in, set it on the kernel command line with `panel_cwu50.vcom_delta=-11` (use your own value).
+
 ## Licence
 
 GPL v2, matching the kernel code this derives from. See `LICENSE`.
