@@ -69,7 +69,18 @@ On the new panel, smooth dark greys can show faint vertical bands. They are pres
 1. Show a dark grey full-screen colour for a few seconds with `color.py` (needs `sudo apt install python3-tk`): `DISPLAY=:0 python3 color.py '#404040' 5`. Darker greys (about #404040) showed it most clearly for me. Black and white did not.
 2. Try offsets live: `./tune.sh vcom_delta -6`, then `-9`, `-11`, `-12`, and so on, and re-run the colour test each time.
 3. Look for the value where the banding is least visible. Too far either way adds slight flicker, so also watch for that.
-4. Make it permanent: `echo "options panel-cwu50 vcom_delta=-11" | sudo tee /etc/modprobe.d/cwu50.conf`
+4. Make it permanent (see below).
+
+### Does the value survive a reboot?
+
+Not if you only set it live. `tune.sh` and writes to `/sys/module/panel_cwu50/parameters/` are lost on reboot. To keep a value:
+
+* Module (the 5.15 build above): `echo "options panel-cwu50 vcom_delta=-11" | sudo tee /etc/modprobe.d/cwu50.conf`
+* Built into the kernel: `modprobe.d` has no effect. Add `panel_cwu50.vcom_delta=-11` to the kernel command line.
+* feral OS: -11 is already the default, so you only need the command line option (the `append` line in `extlinux.conf`) if you want a different value.
+
+Use your own value in place of -11.
+
 
 On my unit the best range was about -9 to -12 and I settled on **-11**. That value is for my unit only, and the optimum is probably per panel, so find your own. The remaining banding after tuning is faint enough that I cannot tell it from imagination. That is a by-eye result, not a measurement.
 
