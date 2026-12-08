@@ -83,7 +83,7 @@ On my unit the best range was about -9 to -12 and I settled on **-11**. That val
 
 `patches/linux-6.6/0001-drm-panel-add-cwu50.patch` adds this driver to a mainline 6.6 kernel tree (written against 6.6.163). It adds the source file plus the `DRM_PANEL_CWU50` Kconfig and Makefile entries. Apply it from the top of the kernel tree with `patch -p1`.
 
-The patch is only the panel driver. You also need an OCP8178 backlight driver and a device tree for the uConsole A06. The set used by [feral OS](https://github.com/FERAL-OS/FERAL-OS) is in `board/uconsole-a06/patches/linux/` (currently on the `uconsole-a06-bringup` branch).
+The patch is only the panel driver. You also need an OCP8178 backlight driver and a device tree for the uConsole A06. The set used by [feral OS](https://github.com/FERAL-OS/FERAL-OS) is in `board/uconsole-a06/patches/linux/`.
 
 Status: shows a picture on my unit, with the driver built into the feral OS kernel. VCOM banding has not been checked on 6.6.
 
