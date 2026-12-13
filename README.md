@@ -77,7 +77,7 @@ Not if you only set it live. `tune.sh` and writes to `/sys/module/panel_cwu50/pa
 
 * Module (the 5.15 build above): `echo "options panel-cwu50 vcom_delta=-11" | sudo tee /etc/modprobe.d/cwu50.conf`
 * Built into the kernel: `modprobe.d` has no effect. Add `panel_cwu50.vcom_delta=-11` to the kernel command line.
-* feral OS: -11 is already the default, so you only need the command line option (the `append` line in `extlinux.conf`) if you want a different value.
+* feral OS: -11 is already the default. For a different value, add `panel_cwu50.vcom_delta=N` to the `bootargs` line in `board/uconsole-a06/boot.cmd`, rebuild, and flash the new image. `update` does not replace the boot script.
 
 Use your own value in place of -11.
 
